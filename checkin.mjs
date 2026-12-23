@@ -21,6 +21,9 @@ const payload = {
     cpus: os.cpus().length,
     memoryGb: Math.round(os.totalmem() / 1024 ** 3),
   },
+  // The full name, since another app on the server is also called my-first-app.
+  // If the command fails, run() returns null and so does JSON.parse(null).
+  myApp: JSON.parse(run('inf afichtel:my-first-app hello --json')),
 };
 
 console.log(JSON.stringify(payload));
